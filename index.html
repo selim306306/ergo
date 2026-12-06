@@ -451,27 +451,31 @@
   }
 
   function hordeStart(m){
-    return fetch("https://aihorde.net/api/v2/generate/text/async", {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":"0000000000",
-        "Client-Agent":CLIENT
+    var payload = JSON.stringify({
+      prompt:hordePrompt(),
+      params:{
+        max_length:260,
+        max_context_length:2048,
+        temperature:0.85,
+        top_p:0.92,
+        rep_pen:1.09,
+        stop_sequence:["المستخدم:","### Instruction:"]
       },
-      body:JSON.stringify({
-        prompt:hordePrompt(),
-        params:{
-          max_length:260,
-          max_context_length:2048,
-          temperature:0.85,
-          top_p:0.92,
-          rep_pen:1.09,
-          stop_sequence:["المستخدم:","### Instruction:"]
+      models:[m.model],
+      slow_workers:true
+    });
+    var post = function(){
+      return fetch("https://aihorde.net/api/v2/generate/text/async", {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":"0000000000",
+          "Client-Agent":CLIENT
         },
-        models:[m.model],
-        slow_workers:true
-      })
-    }).then(function(r){
+        body:payload
+      }).catch(function(){ throw {net:true}; });
+    };
+    var parse = function(r){
       return r.text().then(function(t){
         var d = null;
         try{ d = JSON.parse(t); }catch(e){}
@@ -479,6 +483,14 @@
         if(!d || !d.id) throw new Error("المزوّد مبعتش رقم الطلب.");
         return d.id;
       });
+    };
+    return post().then(parse).catch(function(err){
+      if(err && err.net){
+        return new Promise(function(res){ setTimeout(res, 2500); }).then(post).then(parse).catch(function(){
+          throw new Error("الشبكة قطعت الطلب من المزوّد — ابعت تاني بعد لحظة.");
+        });
+      }
+      throw err;
     });
   }
 

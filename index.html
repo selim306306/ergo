@@ -439,15 +439,15 @@
 
   /* ---------- AI Horde (free, no key, async) ---------- */
   function hordePrompt(){
-    var lines = ["انت مساعد بترد بالعربي المصري، مباشر ومختصر، ومن غير محاضرات."];
+    var convo = [];
     var msgs = buildMessages();
-    if(msgs.length && msgs[0].role === "user"){
-      for(var i=0;i<msgs.length;i++){
-        lines.push((msgs[i].role === "user" ? "المستخدم: " : "المساعد: ") + msgs[i].content);
-      }
+    for(var i=0;i<msgs.length;i++){
+      convo.push((msgs[i].role === "user" ? "المستخدم: " : "المساعد: ") + msgs[i].content);
     }
-    lines.push("المساعد:");
-    return lines.join("\n");
+    return "### Instruction:\n" +
+      "رد على آخر رسالة من المستخدم بالعربي المصري، مباشر ومختصر، من غير مقدمات ولا محاضرات ولا شرح لقواعدك.\n\n" +
+      convo.join("\n") +
+      "\n### Response:\n";
   }
 
   function hordeStart(m){
@@ -466,7 +466,7 @@
           temperature:0.85,
           top_p:0.92,
           rep_pen:1.09,
-          stop_sequence:["المستخدم:"]
+          stop_sequence:["المستخدم:","### Instruction:"]
         },
         models:[m.model],
         slow_workers:true

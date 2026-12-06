@@ -281,7 +281,7 @@
     },
     {
       id:"ou-ergo",
-      title:"Ergo Uncensored — الأصلي",
+      title:"Ergo Uncensored الأصلي",
       provider:"OpenUncensored",
       kind:"openai",
       url:"https://api.openuncensored.com/v1/chat/completions",
@@ -707,6 +707,11 @@
   });
 
   load();
+  try{
+    var qs = new URLSearchParams(location.search);
+    var pick = qs.get("m");
+    if(pick && MODELS.some(function(m){return m.id === pick;})){ cfg.modelId = pick; save(); }
+  }catch(e){}
   renderNow();
   renderAll();
   if(location.hash === "#models") openSheet();

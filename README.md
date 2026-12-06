@@ -1,2 +1,11 @@
-# ergo
-Arabic mobile chat tool for open models (Ergo Uncensored route)
+# ergo — شات عربي من الموبايل
+
+صفحة واحدة (index.html) بتشتغل من متصفح الموبايل، وبتتكلم مع موديلات مفتوحة عن طريق مزوّدين خارجيين.
+
+- **Ergo Uncensored** (الموديل الأصلي، 1.1T) عن طريق OpenUncensored — محتاج مفتاح مدفوع يبدأ من 5 دولار.
+- **Amazon Ergo** و **Venice Uncensored** و **Gemma 4** عن طريق OpenRouter.
+- **مسار مجاني بدون مفتاح** (Pollinations) — ده مش Ergo.
+
+المفاتيح بتتخزن في متصفح المستخدم بس (localStorage). مفيش أي مفتاح في الكود ولا في المستودع. المحادثة بتتحفظ في المتصفح.
+
+الرابط: https://selim306306.github.io/ergo/

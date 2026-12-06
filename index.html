@@ -218,17 +218,17 @@
 
     <h3>مفاتيحك (بتتخزن على جهازك بس)</h3>
     <div class="field">
-      <label for="ouKey">مفتاح OpenUncensored (يبدأ بـ ou-)</label>
+      <label for="ouKey">مفتاح OpenUncensored — بيبدأ بـ ou-</label>
       <input id="ouKey" type="password" autocomplete="off" spellcheck="false" placeholder="ou-...">
       <div class="hint">ده مفتاح الموديل الأصلي Ergo Uncensored. بيتجاب من openuncensored.com ويبدأ من 5 دولار، ومحتاج كارت.</div>
     </div>
     <div class="field">
-      <label for="orKey">مفتاح OpenRouter (يبدأ بـ sk-or-)</label>
+      <label for="orKey">مفتاح OpenRouter — بيبدأ بـ sk-or-</label>
       <input id="orKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-...">
       <div class="hint">لموديلات OpenRouter (Amazon Ergo وVenice والموديلات المجانية).</div>
     </div>
 
-    <a class="link" href="https://openuncensored.com/" target="_blank" rel="noopener">افتح openuncensored.com تجيب مفتاح Ergo (من 5$)</a>
+    <a class="link" href="https://openuncensored.com/" target="_blank" rel="noopener">افتح openuncensored.com تجيب مفتاح Ergo — يبدأ من 5 دولار</a>
 
     <div class="row">
       <button class="primary" id="btnSave" type="button">حفظ</button>
@@ -253,7 +253,7 @@
     {
       id:"ou-ergo",
       title:"Ergo Uncensored",
-      sub:"الموديل الأصلي (1.1T، 55B نشط) عن طريق OpenUncensored. مدفوع: 1.10$ لكل مليون توكن داخل، 3.33$ لكل مليون خارج.",
+      sub:"الموديل الأصلي. 1.1 تريليون باراميتر، و55 مليار نشط. عن طريق OpenUncensored. السعر 1.10 دولار لكل مليون توكن داخل، و3.33 دولار خارج.",
       provider:"OpenUncensored",
       url:"https://api.openuncensored.com/v1/chat/completions",
       model:"ergo-uncensored",
@@ -263,7 +263,7 @@
     {
       id:"or-ergo",
       title:"Amazon Ergo",
-      sub:"نفس أساس Ergo من غير فك الفلتر، عن طريق OpenRouter. محتاج رصيد في OpenRouter.",
+      sub:"نفس أساس Ergo، بس من غير فك الفلتر. عن طريق OpenRouter، ومحتاج رصيد فيه.",
       provider:"OpenRouter",
       url:"https://openrouter.ai/api/v1/chat/completions",
       model:"amazon/ergo-1.0",
@@ -273,7 +273,7 @@
     {
       id:"or-venice",
       title:"Venice Uncensored",
-      sub:"موديل مفتوح بلا فلتر، أرخص من Ergo بكتير (0.2$ / 0.9$ لكل مليون). عن طريق OpenRouter.",
+      sub:"موديل مفتوح بلا فلتر، وأرخص من Ergo بكتير: 0.20 دولار داخل و0.90 دولار خارج لكل مليون توكن. عن طريق OpenRouter.",
       provider:"OpenRouter",
       url:"https://openrouter.ai/api/v1/chat/completions",
       model:"cognitivecomputations/dolphin-mistral-24b-venice-edition",
@@ -282,7 +282,7 @@
     },
     {
       id:"or-gemma",
-      title:"Gemma 4 31B (مجاني)",
+      title:"Gemma 4 31B",
       sub:"موديل مجاني على OpenRouter بمفتاحك. الحد 50 رسالة في اليوم.",
       provider:"OpenRouter",
       url:"https://openrouter.ai/api/v1/chat/completions",

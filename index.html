@@ -245,7 +245,7 @@
   var MODELS = [
     {
       id:"horde-meromero",
-      title:"MeroMero 26B — نسخة مفتوحة",
+      title:"MeroMero 26B",
       provider:"AI Horde",
       kind:"horde",
       model:"koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic",
@@ -709,6 +709,7 @@
   load();
   renderNow();
   renderAll();
+  if(location.hash === "#models") openSheet();
 })();
 </script>
 </body>

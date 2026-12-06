@@ -350,9 +350,11 @@
 
   function renderNow(){
     var m = current();
-    el.nowModel.textContent = m.title;
+    el.nowModel.innerHTML = bidi(m.title);
     var isErgo = (m.id === "ou-ergo");
-    el.nowProvider.textContent = (isErgo ? "المزوّد: " + m.provider : "المزوّد: " + m.provider + " — ده مش Ergo الأصلي. Ergo محتاج مفتاح OpenUncensored.");
+    el.nowProvider.innerHTML = isErgo
+      ? "المزوّد: " + bidi(m.provider) + " — ده الموديل الأصلي."
+      : "المزوّد: " + bidi(m.provider) + " — ده مش الموديل الأصلي. الأصلي محتاج مفتاح مدفوع.";
     el.nowbar.classList.toggle("warn", !isErgo);
   }
 
@@ -397,9 +399,15 @@
       return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
     });
   }
+  /* يعزل النص اللاتيني والأرقام جوه <bdi> عشان علامات الترقيم متتنقلش في العربي */
+  function bidi(s){
+    return esc(s).replace(/[A-Za-z0-9][A-Za-z0-9 ._\/:$%+\-]*[A-Za-z0-9]|[A-Za-z0-9]/g, function(run){
+      return "<bdi>" + run + "</bdi>";
+    });
+  }
   function metaHtml(msg){
     if(!msg.provider) return "";
-    return "من: <span>" + esc(msg.provider) + "</span>" + (msg.model ? " · " + esc(msg.model) : "");
+    return "من: <span>" + bidi(msg.provider) + "</span>" + (msg.model ? " · " + bidi(msg.model) : "");
   }
 
   function buildMessages(){
@@ -487,7 +495,7 @@
       typing.remove();
       history.push({role:"assistant", content:content, provider:m.provider, model:m.model, ts:Date.now()});
       save();
-      bubble("assistant", content, "من: <span>" + esc(m.provider) + "</span> · " + esc(m.model), false);
+      bubble("assistant", content, "من: <span>" + bidi(m.provider) + "</span> · " + bidi(m.model), false);
       scrollDown();
     }).catch(function(err){
       clearTimeout(timer);
@@ -497,7 +505,7 @@
       if(/401|403|invalid_api_key|No auth/i.test(msg)) extra = " — المفتاح غلط أو مش متسجل.";
       if(/402|insufficient|quota|credit/i.test(msg)) extra = " — الرصيد خلص أو مش كفاية.";
       if(/429|rate/i.test(msg)) extra = " — في حد أقصى للطلبات، استنى شوية.";
-      bubble("assistant", "مش عارف أرد دلوقتي: " + msg + extra, "من: <span>" + esc(m.provider) + "</span>", true);
+      bubble("assistant", "مش عارف أرد دلوقتي: " + msg + extra, "من: <span>" + bidi(m.provider) + "</span>", true);
       scrollDown();
     }).then(function(){
       setBusy(false);
@@ -520,9 +528,9 @@
       var need = m.key ? (keyFor(m) ? "" : " — محتاج مفتاح") : "";
       d.innerHTML =
         '<input type="radio" name="model" value="' + esc(m.id) + '"' + (m.id === cfg.modelId ? " checked" : "") + '>' +
-        '<div><div class="t">' + esc(m.title) +
+        '<div><div class="t">' + bidi(m.title) +
         '<span class="badge ' + m.tagClass + '">' + esc(m.tag) + '</span></div>' +
-        '<div class="s">' + esc(m.sub) + esc(need) + '</div></div>';
+        '<div class="s">' + bidi(m.sub) + esc(need) + '</div></div>';
       d.addEventListener("change", function(){
         cfg.modelId = m.id;
         save();
